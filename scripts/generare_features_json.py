@@ -112,7 +112,7 @@ class MalwareFeatureExtractor(PEFeatureExtractor):
 
         return feature_vector
 
-    def vectorize(self, file_path: str) -> np.ndarray:
+    def vectorize_file(self, file_path: str) -> np.ndarray:
         with open(file_path, "rb") as f:
             bytez = f.read()
             raw_features = self.raw_features(bytez)
@@ -120,7 +120,11 @@ class MalwareFeatureExtractor(PEFeatureExtractor):
             feature_vector = self.get_feature_vector(raw_features)
             return feature_vector
             
-
+    def collect_metadata(self):
+        pass
+    def create_jsonl_from_csv(self):
+        pass
+     
 
 # def write_metadata_to_json(csvpath: Path):
 #     json_dir = Path("json")
